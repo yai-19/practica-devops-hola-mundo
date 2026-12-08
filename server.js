@@ -1,4 +1,3 @@
-
 const express = require('express');
 const path = require('path');
 
@@ -7,6 +6,10 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Servidor ejecutándose en el puerto ${PORT}`);
-});
+if (require.main === module) {
+    app.listen(PORT, '0.0.0.0', () => {
+        console.log(`Servidor ejecutándose en el puerto ${PORT}`);
+    });
+}
+
+module.exports = app;

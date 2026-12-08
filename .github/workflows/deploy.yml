@@ -1,4 +1,3 @@
-
 name: DevOps CI/CD Pipeline
 
 on:
@@ -13,6 +12,18 @@ jobs:
     steps:
       - name: Descargar codigo
         uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar pruebas unitarias
+        run: npm test
 
       - name: Iniciar sesion en Docker Hub
         uses: docker/login-action@v4
